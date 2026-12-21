@@ -89,3 +89,53 @@
     </div>
   </div>
 </header>
+
+<!-- SLIDE MENU -->
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<div class="side-menu" id="sideMenu">
+  <div class="side-top">
+    <div class="side-logo"><small>Tee Of House</small>Villa</div>
+    <button class="close-btn" onclick="closeMenu()">✕</button>
+  </div>
+  <a href="index.html" class="active">HOME</a>
+  <a href="estate.html">ESTATE RULES</a>
+  <a href="home.html">HOME RULES</a>
+  <a href="entertain.html">ENTERTAINMENT</a>
+  <a href="entertainment.html">ENTERTAINMENT</a>
+  <a href="#">REVIEW</a>
+  <div class="side-footer">Tee Of House<br>Parys Golf and Country Estate</div>
+</div>
+
+<section class="map-section">
+  <h2>FIND US.WITH LIVE DIRECTIONS</h2>
+  <p>Parys Golf and Country Estate — Tap the map to open GPS</p>
+  <iframe src="https://www.google.com/maps?q=Parys+Golf+and+Country+Estate&output=embed" width="100%" height="420" allowfullscreen="" loading="lazy"></iframe>
+  <p class="address">📍 Parys Golf and Country Estate</p>
+</section>
+
+<div class="footer">
+  © Tee Of House • Parys Golf and Country Estate • Loved your stay? Tell us how you felt — leave us a review!
+</div>
+
+<script>
+  function openMenu(){
+    document.getElementById('sideMenu').classList.add('open');
+    document.getElementById('overlay').classList.add('open');
+  }
+  function closeMenu(){
+    document.getElementById('sideMenu').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  // FADE SLIDESHOW
+  const slides = document.querySelectorAll('.hero-slideshow img');
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }, 4000);
+</script>
+
+</body>
+</html>
