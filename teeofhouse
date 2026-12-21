@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Villa Thai Health Spa</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;color:#fff;background:#111}
+
+  /* TOP ANNOUNCEMENT BAR */
+  .topbar{
+    background:#1a1a1a;
+    text-align:center;
+    padding:14px 20px;
+    font-size:13px;
+    line-height:1.5;
+    color:#e8e8e8;
+    letter-spacing:.2px;
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    /* Replace this with your own image */
+    background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.25)), url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+  }
+
+  /* NAV */
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 40px;
+    position:relative;
+    z-index:2;
+  }
+  .logo{
+    font-family:'Great Vibes',cursive;
+    font-size:38px;
+    line-height:.8;
+    text-align:center;
+    color:#fff;
+  }
+  .logo small{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-size:10px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    margin-bottom:2px;
+  }
+  .links{
+    display:flex;
+    gap:26px;
+    align-items:center;
+    list-style:none;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.8px;
+  }
+  .links a{color:#fff;text-decoration:none}
+  .links a.active{color:#a8d5a2;border-bottom:1px solid #a8d5a2;padding-bottom:4px}
+  .nav-right{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.5px;
+  }
+  .nav-right a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:6px}
+
+  /* HERO CONTENT */
+  .hero-content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 20px 60px;
+    position:relative;
+    z-index:2;
+  }
+  .divider{
+    display:flex;align-items:center;gap:10px;
+    color:#fff;margin-bottom:10px;
+  }
+  .divider::before,.divider::after{
+    content:"";width:60px;height:1px;background:#fff;opacity:.7
+  }
+  .script{
+    font-family:'Great Vibes',cursive;
+    font-size:52px;
+    line-height:1;
+    margin-bottom:-8px;
+  }
+  h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:400;
+    font-size: clamp(32px, 5.5vw, 62px);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin:8px 0 14px;
+  }
+  .subtitle{
+    font-size:15px;
+    letter-spacing:.3px;
+    opacity:.95;
+    margin-bottom:28px;
+  }
+  .btn{
+    background:#b8d0b5;
+    color:#fff;
+    text-decoration:none;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:1.5px;
+    padding:16px 32px;
+    text-transform:uppercase;
+  }
+  .btn:hover{background:#a5c2a1}
+
+  /* MOBILE */
+  @media(max-width:900px){
+    .links{display:none}
+    .nav{padding:18px 20px}
+    .script{font-size:40px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  Vouchers are redeemable in-store. When buying a voucher, bookings are mandatory. Please contact us for availability to<br>make a booking.
+</div>
+
+<header class="hero">
+  <nav class="nav">
+    <div class="logo">
+      <small>Thai Spa</small>
+      Villa
+    </div>
+
+    <ul class="links">
+      <li><a href="#" class="active">HOME</a></li>
+      <li><a href="#">ABOUT US</a></li>
+      <li><a href="#">TREATMENTS</a></li>
+      <li><a href="#">VOUCHERS</a></li>
+      <li><a href="#">GALLERY</a></li>
+      <li><a href="#">CONTACT US</a></li>
+      <li><a href="#">REQUEST BOOKING</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="#">🛍️</a>
+      <a href="#">🔍</a>
+      <a href="#">👤 LOGIN OR REGISTER</a>
+    </div>
+  </nav>
+
+  <div class="hero-content">
+    <div class="divider">✦</div>
+    <div class="script">Sawadee Ka!</div>
+    <h1>Welcome To Villa Thai Health Spa</h1>
+    <p class="subtitle">An oasis of tranquility awaits you at our sanctuary</p>
+    <a href="#" class="btn">Request An Appointment</a>
+  </div>
+</header>
+
+</body>
+</html>

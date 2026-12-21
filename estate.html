@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estate Rules - TeeOfHouse</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#f4f1ea;color:#222}
+
+  /* TOP BAR */
+  .topbar{
+    background:#1c1c1c;text-align:center;padding:12px 20px;
+    font-size:12.5px;letter-spacing:.4px;color:#d8d8d8;
+  }
+  .topbar b{color:#cfe8cc;font-weight:600}
+
+  /* MENU STRIP - YOUR MENU */
+  .nav{
+    display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+    padding:18px 32px;background:#111;position:relative;z-index:2;gap:20px;
+  }
+  .logo{font-family:'Great Vibes',cursive;font-size:34px;line-height:.85;text-align:center;color:#fff;flex-shrink:0}
+  .logo small{display:block;font-family:'Inter',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;margin-bottom:5px;opacity:.9}
+  .links{display:flex;gap:22px;list-style:none;font-size:11.5px;font-weight:600;letter-spacing:1px;align-items:center}
+  .links a{color:#fff;text-decoration:none;padding-bottom:5px;white-space:nowrap}
+  .links a:hover{color:#cfe8cc}
+  .links a.active{color:#cfe8cc;border-bottom:1px solid #cfe8cc}
+
+  /* SMALL LIVE DIRECTIONS BUTTON - PART OF MENU STRIP */
+  .nav-btn{
+    background:#b8d0b5;color:#fff;border:none;font-family:'Inter',sans-serif;
+    font-size:11px;font-weight:600;letter-spacing:.8px;padding:9px 15px;
+    border-radius:20px;white-space:nowrap;flex-shrink:0;cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);
+  }
+  .nav-btn:hover{background:#a5c2a1}
+
+  /* PICTURE FITS ALL - NOT CROPPED */
+  .full-picture-wrap{
+    max-width:980px;
+    margin:0 auto;
+    background:#f4f1ea;
+    padding:0;
+  }
+  .full-picture{
+    width:100%;
+    height:auto; /* this is what makes the WHOLE picture show */
+    display:block;
+  }
+
+  .footer{background:#0a0a0a;padding:22px 20px;text-align:center;font-size:12px;letter-spacing:.5px;color:#fff;opacity:.8}
+
+  @media(max-width:1100px){
+    .links{display:none}
+    .nav{padding:18px 20px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  Loved your stay? Tell us how you felt — <b>leave us a review!</b>
+</div>
+
+<nav class="nav">
+  <div class="logo">
+    <small>Tee Of House</small>
+    Villa
+  </div>
+  <ul class="links">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="estate.html" class="active">ESTATE RULES</a></li>
+    <li><a href="home.html">HOME RULES</a></li>
+    <li><a href="loc.html">GOT LOST?</a></li>
+    <li><a href="#">ENTERTAINMENT</a></li>
+    <li><a href="#">REVIEW</a></li>
+  </ul>
+
+  <!-- SMALL LIVE BUTTON IN MENU STRIP -->
+  <button onclick="getLiveDirections()" class="nav-btn">📍 GET LIVE DIRECTIONS</button>
+</nav>
+
+<!-- YOUR PICTURE - NOW FITS ALL -->
+<div class="full-picture-wrap">
+  <img src="estate.jpeg" class="full-picture" alt="Parys Golf and Country Estate Rules">
+</div>
+
+<div class="footer">
+  © Tee Of House • Parys Golf and Country Estate • Loved your stay? Tell us how you felt — leave us a review!
+</div>
+
+<script>
+  function getLiveDirections(){
+    if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition((pos)=>{
+        let lat = pos.coords.latitude;
+        let lng = pos.coords.longitude;
+        window.open(`https://www.google.com/maps/dir/${lat},${lng}/Parys+Golf+and+Country+Estate`, '_blank');
+      }, ()=>{
+        window.open(`https://www.google.com/maps/dir/?api=1&destination=Parys+Golf+and+Country+Estate`, '_blank');
+      });
+    } else {
+      window.open(`https://www.google.com/maps/dir/?api=1&destination=Parys+Golf+and+Country+Estate`, '_blank');
+    }
+  }
+</script>
+
+</body>
+</html>
