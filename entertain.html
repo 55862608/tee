@@ -3,147 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Entertainment - TeeOfHouse</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Estate Rules - TeeOfHouse</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Inter',sans-serif;background:#fff;color:#222;line-height:1.6}
-  .topbar{background:#1c1c1c;text-align:center;padding:10px 20px;font-size:11.5px;color:#d8d8d8}
-  .topbar b{color:#cfe8cc}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#111;gap:20px}
-  .logo{font-family:'Great Vibes',cursive;font-size:30px;line-height:.85;text-align:center;color:#fff}
-  .logo small{display:block;font-family:'Inter',sans-serif;font-size:8px;letter-spacing:5px;text-transform:uppercase;margin-bottom:4px}
-  .links{display:flex;gap:20px;list-style:none;font-size:11px;font-weight:600;letter-spacing:1px}
-  .links a{color:#fff;text-decoration:none;padding-bottom:4px;white-space:nowrap}
-  .links a.active{color:#cfe8cc;border-bottom:1px solid #cfe8cc}
-  .nav-btn{background:#b8d0b5;color:#fff;border:none;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.7px;padding:8px 14px;border-radius:20px;cursor:pointer;white-space:nowrap}
-  .section{max-width:1100px;margin:0 auto;padding:40px 20px 30px}
-  .section-title{font-size:12px;letter-spacing:2px;font-weight:700;color:#888;text-transform:uppercase;margin-bottom:24px;text-align:center}
-  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:start}
-  .card{background:#fff;cursor:pointer}
-  .card.low{margin-top:60px}
-  .card.mid{margin-top:30px}
-  .card.high{margin-top:0}
-  .card img{width:100%;height:320px;object-fit:cover;display:block;border-radius:4px;transition:.3s}
-  .card.high img{height:380px}
-  .card:hover img{opacity:.85;transform:scale(1.01)}
-  .card h3{font-size:16px;font-weight:700;letter-spacing:.5px;margin:16px 0 4px;text-transform:uppercase}
-  .tap{font-size:11.5px;font-weight:700;letter-spacing:1px;color:#7a9a76;text-transform:uppercase}
-  .tap span{background:#eef3ec;padding:5px 10px;border-radius:20px;display:inline-block}
-  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100;align-items:center;justify-content:center;padding:20px}
-  .overlay.open{display:flex}
-  .popup{background:#fff;width:100%;max-width:560px;max-height:85vh;overflow-y:auto;border-radius:16px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.3)}
-  .popup-head{background:#111;color:#fff;padding:22px 24px;border-radius:16px 16px 0 0}
-  .popup-head h2{font-size:19px;letter-spacing:.5px}
-  .close{position:absolute;top:16px;right:18px;background:#fff;color:#111;border:none;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;font-weight:700}
-  .popup-body{padding:20px 24px 24px}
-  .popup-body ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-  /* LINK ROW */
-  .popup-body a.row{display:flex;gap:12px;align-items:center;background:#f7f7f5;border-radius:12px;padding:10px;text-decoration:none;color:#222}
-  .popup-body a.row:hover{background:#eef3ec}
-  .popup-body a.row img{width:68px;height:68px;object-fit:cover;border-radius:10px;flex-shrink:0}
-  .popup-body a.row .text{flex:1;line-height:1.5}
-  .popup-body a.row .text b{font-size:14px;display:block}
-  .popup-body a.row .text span{font-size:13px;color:#555}
-  .call{font-size:11px;font-weight:700;color:#7a9a76;letter-spacing:1px;white-space:nowrap}
-  @media(max-width:800px){
-    .grid{grid-template-columns:1fr}
-    .card.low,.card.mid,.card.high{margin-top:0}
-    .links{display:none}
-    .nav{padding:16px 18px}
+  body{font-family:'Inter',sans-serif;background:#f4f1ea;color:#222}
+
+  .topbar{
+    background:#1c1c1c;text-align:center;padding:12px 20px;
+    font-size:12.5px;letter-spacing:.4px;color:#d8d8d8;
   }
+  .topbar b{color:#cfe8cc;font-weight:600}
+
+  /* NAV - LOGO LEFT, MENU BUTTON RIGHT - NO STRIP */
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;background:#111;position:relative;z-index:10;
+  }
+  .logo{font-family:'Great Vibes',cursive;font-size:34px;line-height:.85;text-align:center;color:#fff;flex-shrink:0}
+  .logo small{display:block;font-family:'Inter',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;margin-bottom:5px;opacity:.9}
+
+  /* MENU BUTTON */
+  .menu-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:1.5px;padding:12px 20px;border-radius:30px;cursor:pointer;display:flex;align-items:center;gap:8px;position:relative;z-index:100}
+  .menu-btn span{font-size:16px;line-height:1}
+
+  /* SLIDE-IN SIDE MENU - RIGHT SIDE */
+  .overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .35s ease;z-index:90}
+  .overlay.open{opacity:1;visibility:visible}
+  .side-menu{position:fixed;top:0;right:0;width:300px;max-width:85vw;height:100%;background:#141414;z-index:100;transform:translateX(100%);transition:transform .4s ease;padding:24px 0;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.5)}
+  .side-menu.open{transform:translateX(0)}
+  .side-top{display:flex;justify-content:space-between;align-items:center;padding:0 24px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .side-top .side-logo{font-family:'Great Vibes',cursive;font-size:28px;color:#fff}
+  .side-top .side-logo small{display:block;font-family:'Inter',sans-serif;font-size:8px;letter-spacing:4px;text-transform:uppercase;opacity:.7}
+  .close-btn{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
+  .side-menu a{display:block;color:#fff;text-decoration:none;padding:18px 24px;font-size:13px;font-weight:600;letter-spacing:1.2px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .side-menu a:hover{background:#222;color:#cfe8cc}
+  .side-menu a.active{color:#cfe8cc;border-left:3px solid #cfe8cc}
+  .side-menu .live-btn{margin:20px 24px 0;background:#b8d0b5;color:#fff;border:none;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.8px;padding:14px;border-radius:30px;cursor:pointer}
+  .side-footer{margin-top:auto;padding:20px 24px;font-size:11px;letter-spacing:.5px;opacity:.6;line-height:1.6;border-top:1px solid rgba(255,255,255,.08);color:#fff}
+
+  /* PICTURE FITS ALL - NOT CROPPED */
+  .full-picture-wrap{
+    max-width:980px;
+    margin:0 auto;
+    background:#f4f1ea;
+    padding:0;
+  }
+  .full-picture{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+
+  .footer{background:#0a0a0a;padding:22px 20px;text-align:center;font-size:12px;letter-spacing:.5px;color:#fff;opacity:.8}
+  @media(max-width:600px){.nav{padding:18px 20px}}
 </style>
 </head>
 <body>
 
-<div class="topbar">Loved your stay? Tell us how you felt — <b>leave us a review!</b></div>
+<div class="topbar">
+  Loved your stay? Tell us how you felt — <b>leave us a review!</b>
+</div>
 
 <nav class="nav">
-  <div class="logo"><small>Tee Of House</small>Villa</div>
-  <ul class="links">
-    <li><a href="index.html">HOME</a></li>
-    <li><a href="estate.html">ESTATE RULES</a></li>
-    <li><a href="#">INSTRUCTION</a></li>
-    <li><a href="loc.html">GOT LOST?</a></li>
-    <li><a href="entertainment.html" class="active">ENTERTAINMENT</a></li>
-    <li><a href="#">REVIEW</a></li>
-  </ul>
-  <button onclick="getLiveDirections()" class="nav-btn">📍 GET LIVE DIRECTIONS</button>
+  <div class="logo">
+    <small>Tee Of House</small>
+    Villa
+  </div>
+  <button class="menu-btn" id="menuBtn"><span>☰</span> MENU</button>
 </nav>
 
-<div class="section">
-  <div class="section-title">Please find some useful information for your convenience</div>
-  <div class="grid">
-    <div class="card low" onclick="openPopup('activities')">
-      <img src="ten.jpeg" alt="Activities To Book">
-      <h3>Activities To Book</h3>
-      <div class="tap"><span>Tap to view →</span></div>
-    </div>
-    <div class="card high" onclick="openPopup('wellness')">
-      <img src="spa2.webp" alt="Wellness & Services">
-      <h3>Wellness &amp; Services</h3>
-      <div class="tap"><span>Tap to view →</span></div>
-    </div>
-    <div class="card mid" onclick="openPopup('eat')">
-      <img src="res2.jpg" alt="Eat & Explore">
-      <h3>Eat &amp; Explore</h3>
-      <div class="tap"><span>Tap to view →</span></div>
-    </div>
+<!-- SLIDE MENU -->
+<div class="overlay" id="overlay"></div>
+<div class="side-menu" id="sideMenu">
+  <div class="side-top">
+    <div class="side-logo"><small>Tee Of House</small>Villa</div>
+    <button class="close-btn" id="closeBtn">✕</button>
   </div>
+  <a href="index.html">HOME</a>
+  <a href="estate.html" class="active">ESTATE RULES</a>
+  <a href="home.html">HOME RULES</a>
+  <a href="loc.html">GOT LOST?</a>
+  <a href="#">ENTERTAINMENT</a>
+  <a href="#">REVIEW</a>
+  <button class="live-btn" onclick="getLiveDirections()">📍 GET LIVE DIRECTIONS</button>
+  <div class="side-footer">Tee Of House<br>Parys Golf and Country Estate</div>
 </div>
 
-<!-- POPUP 1 - ACTIVITIES - EVERY ROW IS A LINK -->
-<div class="overlay" id="popup-activities" onclick="if(event.target===this) closePopup('activities')">
-  <div class="popup">
-    <button class="close" onclick="closePopup('activities')">✕</button>
-    <div class="popup-head"><h2>Activities To Book</h2></div>
-    <div class="popup-body">
-      <ul>
-        <li><a class="row" href="tel:+27568181567"><img src="golf.webp"><div class="text"><b>■ Golf</b><span>056 818 1567</span>
-        <li><a class="row" href="tel:+27826254455"><img src="tennis.webp"><div class="text"><b>■ Tennis</b><span>Nico 082 625 4455</span>
-        <li><a class="row" href="tel:+27836440007"><img src="padel.webp"><div class="text"><b>■ Padel</b><span>Hello Padel / Claire 083 644 0007</span>
-        <li><a class="row" href="tel:+27726289421"><img src="squash.jpg"><div class="text"><b>■ Squash</b><span>Elda 072 628 9421</span>
-      </ul>
-    </div>
-  </div>
+<!-- YOUR PICTURE - NOW FITS ALL -->
+<div class="full-picture-wrap">
+  <img src="nw2rules.jpg" class="full-picture" alt="Parys Golf and Country Estate Rules">
 </div>
 
-<!-- POPUP 2 - WELLNESS - EVERY ROW IS A LINK -->
-<div class="overlay" id="popup-wellness" onclick="if(event.target===this) closePopup('wellness')">
-  <div class="popup">
-    <button class="close" onclick="closePopup('wellness')">✕</button>
-    <div class="popup-head"><h2>Wellness &amp; Services</h2></div>
-    <div class="popup-body">
-      <ul>
-        <li><a class="row" href="tel:+27568181567"><img src="gym.webp"><div class="text"><b>■ Gym</b><span>056 818 1567</span>
-        <li><a class="row" href="tel:+27645554246"><img src="spa2.webp"><div class="text"><b>■ Spa and beauty salon</b><span>064 555 4246</span>
-        <li><a class="row" href="tel:+27836440007"><img src="laundry.webp"><div class="text"><b>■ Laundry</b><span>Claire 083 644 0007</span>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<!-- POPUP 3 - EAT & EXPLORE - EVERY ROW IS A LINK -->
-<div class="overlay" id="popup-eat" onclick="if(event.target===this) closePopup('eat')">
-  <div class="popup">
-    <button class="close" onclick="closePopup('eat')">✕</button>
-    <div class="popup-head"><h2>Eat &amp; Explore</h2></div>
-    <div class="popup-body">
-      <ul>
-        <li><a class="row" href="tel:+27568181567"><img src="res2.jpg"><div class="text"><b>■ Restaurant is at the clubhouse</b><span>056 818 1567</span>
-        <li><a class="row" href="tel:+27568181567"><img src="boating.webp"><div class="text"><b>■ Boating access</b><span>056 818 1567</span>
-        <li><a class="row" href="tel:+27568181567"><img src="fishing.webp"><div class="text"><b>■ Fishing and park close to the boat house</b><span>Ask security for exact location>
-        <li><a class="row" href="https://www.google.com/maps/dir/?api=1&destination=Rollers+Cafe+Parys+Golf+and+Country+Estate+R59" target="_blank"><img src="wash.webp"><div class="text"><b>■ Rollers cafe, driving range and car wash</b><span>At the estate entrance on R59</span>
-      </ul>
-    </div>
-  </div>
+<div class="footer">
+  © Tee Of House • Parys Golf and Country Estate • Loved your stay? Tell us how you felt — leave us a review!
 </div>
 
 <script>
-  function openPopup(name){ document.getElementById('popup-'+name).classList.add('open'); }
-  function closePopup(name){ document.getElementById('popup-'+name).classList.remove('open'); }
-  
-  
+  const menuBtn = document.getElementById('menuBtn');
+  const closeBtn = document.getElementById('closeBtn');
+  const sideMenu = document.getElementById('sideMenu');
+  const overlay = document.getElementById('overlay');
+
+  function openMenu(){
+    sideMenu.classList.add('open');
+    overlay.classList.add('open');
+  }
+  function closeMenu(){
+    sideMenu.classList.remove('open');
+    overlay.classList.remove('open');
+  }
+  menuBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  overlay.addEventListener('click', closeMenu);
+
+  function getLiveDirections(){
+    if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition((pos)=>{
+        let lat = pos.coords.latitude;
+        let lng = pos.coords.longitude;
+        window.open(`https://www.google.com/maps/dir/${lat},${lng}/Parys+Golf+and+Country+Estate`, '_blank');
+      }, ()=>{
+        window.open(`https://www.google.com/maps/dir/?api=1&destination=Parys+Golf+and+Country+Estate`, '_blank');
+      });
+    } else {
+      window.open(`https://www.google.com/maps/dir/?api=1&destination=Parys+Golf+and+Country+Estate`, '_blank');
+    }
+  }
 </script>
 
 </body>
