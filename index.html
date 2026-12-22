@@ -59,6 +59,12 @@
   .map-section .address{margin-top:16px;font-size:13px;letter-spacing:.5px;opacity:.85}
   .footer{background:#0a0a0a;padding:22px 20px;text-align:center;font-size:12px;letter-spacing:.5px;opacity:.7;border-top:1px solid rgba(255,255,255,.08)}
   @media(max-width:600px){.nav{padding:18px 20px}.script{font-size:38px}}
+
+  /* SCROLL DOWN - SMALL */
+  .scroll-down{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:#fff;cursor:pointer;pointer-events:auto;opacity:.9}
+  .scroll-down span{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-family:'Inter',sans-serif}
+  .scroll-down .arrow{font-size:18px;line-height:1;animation:bounce 1.6s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(6px);opacity:1}}
 </style>
 </head>
 <body>
@@ -89,6 +95,8 @@
       <span class="note">Please refrain from calling. Instead, please text us on the booking website for record-keeping purposes.</span>
     </div>
   </div>
+
+  <button class="scroll-down" id="scrollDown"><span>Scroll Down</span><span class="arrow">↓</span></button>
 </header>
 
 <!-- SLIDE MENU -->
@@ -100,18 +108,18 @@
   </div>
   <a href="index.html" class="active">HOME</a>
   <a href="estate.html">ESTATE RULES</a>
-  <a href="home.html">HOME RULES</a>
+  <a href="home.html">CHECK-IN</a>
   <a href="entertain.html">ENTERTAINMENT</a>
-  <a href="entertainment.html">ENTERTAINMENT</a>
-  <a href="#">REVIEW</a>
+  <a href="review.html">CHECK-OUT</a>
+  
   <div class="side-footer">Tee Of House<br>Parys Golf and Country Estate</div>
 </div>
 
-<section class="map-section">
+<section class="map-section" id="mapSection">
   <h2>FIND US.WITH LIVE DIRECTIONS</h2>
   <p>Parys Golf and Country Estate — Tap the map to open GPS</p>
   <iframe src="https://www.google.com/maps?q=Parys+Golf+and+Country+Estate&output=embed" width="100%" height="420" allowfullscreen="" loading="lazy"></iframe>
-  <p class="address">📍 Parys Golf and Country Estate</p>
+  
 </section>
 
 <div class="footer">
@@ -137,6 +145,11 @@
   closeBtn.addEventListener('click', closeMenu);
   overlay.addEventListener('click', closeMenu);
 
+  // SCROLL DOWN TO MAP
+  document.getElementById('scrollDown').addEventListener('click', () => {
+    document.getElementById('mapSection').scrollIntoView({behavior: 'smooth'});
+  });
+
   // FADE SLIDESHOW
   const slides = document.querySelectorAll('.hero-slideshow img');
   let current = 0;
@@ -149,3 +162,4 @@
 
 </body>
 </html>
+
