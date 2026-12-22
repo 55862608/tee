@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check-Out - TeeOfHouse</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#fff;color:#222;line-height:1.6}
+  .topbar{background:#1c1c1c;text-align:center;padding:12px 20px;font-size:12.5px;color:#d8d8d8}
+  .topbar b{color:#cfe8cc}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;background:#111}
+  .logo{display:flex;flex-direction:column;align-items:center;line-height:1;text-align:center;color:#fff}
+  .logo .t-plain{font-family:Georgia,serif;font-size:58px;font-weight:400;line-height:.85}
+  .logo .t-plain .cursive{font-family:'Great Vibes',cursive;font-size:42px;font-weight:400}
+  .logo .plain-text{font-size:13px;font-weight:500;letter-spacing:6px;text-transform:uppercase;margin-top:2px;margin-left:6px}
+  .menu-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:600;letter-spacing:1.5px;padding:12px 20px;border-radius:30px;cursor:pointer}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:.35s;z-index:90}
+  .overlay.open{opacity:1;visibility:visible}
+  .side-menu{position:fixed;top:0;right:0;width:300px;max-width:85vw;height:100%;background:#141414;z-index:100;transform:translateX(100%);transition:.4s;padding:24px 0;display:flex;flex-direction:column}
+  .side-menu.open{transform:translateX(0)}
+  .side-top{display:flex;justify-content:space-between;align-items:center;padding:0 24px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .side-top .side-logo{display:flex;flex-direction:column;align-items:center;line-height:1;color:#fff}
+  .side-top .side-logo .t-plain{font-family:Georgia,serif;font-size:52px;font-weight:400;line-height:.85}
+  .side-top .side-logo .t-plain .cursive{font-family:'Great Vibes',cursive;font-size:38px}
+  .side-top .side-logo .plain-text{font-size:12px;letter-spacing:5px;text-transform:uppercase;margin-top:2px;margin-left:6px}
+  .close-btn{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
+  .side-menu a{display:block;color:#fff;text-decoration:none;padding:18px 24px;font-size:13px;font-weight:600;letter-spacing:1.2px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .side-menu a.active{color:#cfe8cc;border-left:3px solid #cfe8cc}
+  .side-footer{margin-top:auto;padding:20px 24px;font-size:11px;opacity:.6;color:#fff;border-top:1px solid rgba(255,255,255,.08)}
+  .checkout-strip{background:#1e1e1e;display:flex;align-items:center;justify-content:center;gap:28px;padding:28px 20px}
+  .checkout-strip .left{color:#d9b86a;font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;letter-spacing:2px;white-space:nowrap}
+  .checkout-strip .divider{width:2px;height:58px;background:#fff}
+  .checkout-strip .right{color:#fff;font-size:17px;line-height:1.5}
+  .gold-line{height:2px;background:#d9b86a}
+  .thankyou{text-align:center;padding:22px 20px;font-family:'Cormorant Garamond',serif;font-size:clamp(26px,5vw,38px);font-weight:500}
+  .review-wrap{max-width:650px;margin:10px auto 40px;padding:0 18px}
+  .review-box{background:#f9f7f2;border:1px solid #eee;border-radius:18px;padding:26px}
+  .review-box h2{font-family:'Cormorant Garamond',serif;font-size:28px;text-align:center;margin-bottom:6px}
+  .review-box .sub{text-align:center;font-size:14px;color:#666;margin-bottom:22px;line-height:1.6}
+  .review-box label{display:block;font-size:13px;font-weight:600;letter-spacing:.5px;margin:16px 0 7px;text-transform:uppercase;color:#444}
+  .review-box input,.review-box textarea,.review-box select{width:100%;padding:13px 14px;border:1px solid #ddd;border-radius:12px;font-family:'Inter',sans-serif;font-size:14.5px;background:#fff;outline:none}
+  .review-box textarea{resize:vertical;min-height:90px}
+  .submit-btn{width:100%;margin-top:22px;padding:15px;background:#111;color:#fff;border:none;border-radius:30px;font-size:14px;font-weight:600;letter-spacing:1px;cursor:pointer}
+  .success{display:none;text-align:center;background:#e8f5e9;border:1px solid #b8d0b5;border-radius:14px;padding:20px;margin-top:20px}
+  .success h3{font-size:20px;margin-bottom:6px}
+  .footer{background:#0a0a0a;padding:20px;text-align:center;font-size:12px;color:#fff;opacity:.8}
+  @media(max-width:600px){.checkout-strip{flex-direction:column;gap:14px;text-align:center}.checkout-strip .divider{width:60px;height:2px}.nav{padding:18px 20px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">Loved your stay? Tell us how you felt — <b>leave us a review!</b></div>
+
+<nav class="nav">
+  <div class="logo"><span class="t-plain">T<span class="cursive">ee Of</span></span><span class="plain-text">House</span></div>
+  <button class="menu-btn" id="menuBtn">☰ MENU</button>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+<div class="side-menu" id="sideMenu">
+  <div class="side-top">
+    <div class="side-logo"><span class="t-plain">T<span class="cursive">ee Of</span></span><span class="plain-text">House</span></div>
+    <button class="close-btn" id="closeBtn">✕</button>
+  </div>
+  <a href="index.html">HOME</a>
+  <a href="estate.html">ESTATE RULES</a>
+  <a href="home.html">HOUSE RULES</a>
+  <a href="entertain.html">ENTERTAINMENT</a>
+  <a href="review.html" class="active">CHECK-OUT</a>
+  <div class="side-footer">Tee Of House<br>Parys Golf and Country Estate</div>
+</div>
+
+<div class="checkout-strip">
+  <div class="left">CHECK OUT</div>
+  <div class="divider"></div>
+  <div class="right">Time is at 10am<br>Please leave the house as you found it.</div>
+</div>
+<div class="gold-line"></div>
+<div class="thankyou">Thank you for choosing Tee Off House.</div>
+
+<div class="review-wrap">
+  <div class="review-box">
+    <h2>We'd Love Your Honest Feedback</h2>
+    <p class="sub">Thank you for staying with us. Please tell us how you truly felt, your feedback helps us make every stay better.</p>
+
+      <label>What attracted you to Tee Off House?</label>
+      <textarea name="What attracted you to Tee Off House?" placeholder="e.g. The location, the photos, the estate..." required></textarea>
+
+      <label>How was your stay?</label>
+      <textarea name="How was your stay?" placeholder="Tell us about your stay..." required></textarea>
+
+      <label>How could we improve?</label>
+      <textarea name="How could we improve?" placeholder="Anything we can do better?"></textarea>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Send Review →</button>
+    </form>
+
+    <div class="success" id="successMsg">
+      <h3>Thank you! </h3>
+      <p>Your review was sent to us. We really appreciate it.</p>
+    </div>
+    <p id="errorMsg" style="display:none;color:red;text-align:center;margin-top:12px;font-size:13px">Something went wrong. Please try again or email us directly at morethato23@gmail.com</p>
+  </div>
+</div>
+
+<div class="footer">© Tee Of House - Parys Golf and Country Estate</div>
+
+<script>
+  const menuBtn=document.getElementById('menuBtn'),closeBtn=document.getElementById('closeBtn'),sideMenu=document.getElementById('sideMenu'),overlay=document.getElementById('overlay');
+  function openMenu(){sideMenu.classList.add('open');overlay.classList.add('open')}
+  function closeMenu(){sideMenu.classList.remove('open');overlay.classList.remove('open')}
+  menuBtn.addEventListener('click',openMenu);closeBtn.addEventListener('click',closeMenu);overlay.addEventListener('click',closeMenu);
+
+  const form = document.getElementById('reviewForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    const data = new FormData(form);
+    const obj = Object.fromEntries(data);
+    obj.access_key = '3cb03d03-42fa-4e99-b356-a7308aaece80';
+    obj.subject = 'New TeeOfHouse Check-Out Review';
+    obj.from_name = 'TeeOfHouse Website';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(obj)
+      });
+      const result = await res.json();
+      if (result.success) {
+        form.style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else { throw new Error('failed'); }
+    } catch(err) {
+      document.getElementById('errorMsg').style.display = 'block';
+      btn.textContent = 'Send Review →';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
