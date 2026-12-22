@@ -20,8 +20,10 @@
     display:flex;align-items:center;justify-content:space-between;
     padding:18px 32px;background:#111;position:relative;z-index:10;
   }
-  .logo{font-family:'Great Vibes',cursive;font-size:34px;line-height:.85;text-align:center;color:#fff;flex-shrink:0}
-  .logo small{display:block;font-family:'Inter',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;margin-bottom:5px;opacity:.9}
+  .logo{display:flex;flex-direction:column;align-items:center;line-height:1;text-align:center;color:#fff;font-family:'Inter',sans-serif}
+  .logo .t-plain{font-family:Georgia,'Times New Roman',serif;font-size:58px;font-weight:400;line-height:.85}
+  .logo .t-plain .cursive{font-family:'Great Vibes',cursive;font-size:42px;font-weight:400;line-height:.85}
+  .logo .plain-text{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;letter-spacing:6px;text-transform:uppercase;margin-top:2px;margin-left:6px}
 
   /* MENU BUTTON */
   .menu-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:1.5px;padding:12px 20px;border-radius:30px;cursor:pointer;display:flex;align-items:center;gap:8px;position:relative;z-index:100}
@@ -33,8 +35,10 @@
   .side-menu{position:fixed;top:0;right:0;width:300px;max-width:85vw;height:100%;background:#141414;z-index:100;transform:translateX(100%);transition:transform .4s ease;padding:24px 0;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.5)}
   .side-menu.open{transform:translateX(0)}
   .side-top{display:flex;justify-content:space-between;align-items:center;padding:0 24px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
-  .side-top .side-logo{font-family:'Great Vibes',cursive;font-size:28px;color:#fff}
-  .side-top .side-logo small{display:block;font-family:'Inter',sans-serif;font-size:8px;letter-spacing:4px;text-transform:uppercase;opacity:.7}
+  .side-top .side-logo{display:flex;flex-direction:column;align-items:center;line-height:1;text-align:center;color:#fff;font-family:'Inter',sans-serif}
+  .side-top .side-logo .t-plain{font-family:Georgia,'Times New Roman',serif;font-size:52px;font-weight:400;line-height:.85}
+  .side-top .side-logo .t-plain .cursive{font-family:'Great Vibes',cursive;font-size:38px;font-weight:400;line-height:.85}
+  .side-top .side-logo .plain-text{font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:5px;text-transform:uppercase;margin-top:2px;margin-left:6px}
   .close-btn{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
   .side-menu a{display:block;color:#fff;text-decoration:none;padding:18px 24px;font-size:13px;font-weight:600;letter-spacing:1.2px;border-bottom:1px solid rgba(255,255,255,.06)}
   .side-menu a:hover{background:#222;color:#cfe8cc}
@@ -66,10 +70,7 @@
 </div>
 
 <nav class="nav">
-  <div class="logo">
-    <small>Tee Of House</small>
-    Villa
-  </div>
+  <div class="logo"><span class="t-plain">T<span class="cursive">ee Of</span></span><span class="plain-text">House</span></div>
   <button class="menu-btn" id="menuBtn"><span>☰</span> MENU</button>
 </nav>
 
@@ -77,13 +78,13 @@
 <div class="overlay" id="overlay"></div>
 <div class="side-menu" id="sideMenu">
   <div class="side-top">
-    <div class="side-logo"><small>Tee Of House</small>Villa</div>
+    <div class="side-logo"><span class="t-plain">T<span class="cursive">ee Of</span></span><span class="plain-text">House</span></div>
     <button class="close-btn" id="closeBtn">✕</button>
   </div>
   <a href="index.html">HOME</a>
   <a href="estate.html" class="active">ESTATE RULES</a>
   <a href="home.html">HOME RULES</a>
-  <a href="loc.html">GOT LOST?</a>
+  <a href="entertain.html">ENTERTAINMENT</a>
   <a href="#">ENTERTAINMENT</a>
   <a href="#">REVIEW</a>
   <button class="live-btn" onclick="getLiveDirections()">📍 GET LIVE DIRECTIONS</button>
