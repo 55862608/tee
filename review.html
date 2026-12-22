@@ -44,8 +44,6 @@
   .review-box input,.review-box textarea,.review-box select{width:100%;padding:13px 14px;border:1px solid #ddd;border-radius:12px;font-family:'Inter',sans-serif;font-size:14.5px;background:#fff;outline:none}
   .review-box textarea{resize:vertical;min-height:90px}
   .submit-btn{width:100%;margin-top:22px;padding:15px;background:#111;color:#fff;border:none;border-radius:30px;font-size:14px;font-weight:600;letter-spacing:1px;cursor:pointer}
-  .success{display:none;text-align:center;background:#e8f5e9;border:1px solid #b8d0b5;border-radius:14px;padding:20px;margin-top:20px}
-  .success h3{font-size:20px;margin-bottom:6px}
   .footer{background:#0a0a0a;padding:20px;text-align:center;font-size:12px;color:#fff;opacity:.8}
   @media(max-width:600px){.checkout-strip{flex-direction:column;gap:14px;text-align:center}.checkout-strip .divider{width:60px;height:2px}.nav{padding:18px 20px}}
 </style>
@@ -68,8 +66,8 @@
   <a href="index.html">HOME</a>
   <a href="estate.html">ESTATE RULES</a>
   <a href="home.html">HOUSE RULES</a>
-  <a href="entertain.html">ENTERTAINMENT</a>
-  <a href="review.html" class="active">CHECK-OUT</a>
+  <a href="entertainment.html">ENTERTAINMENT</a>
+  <a href="checkout.html" class="active">CHECK-OUT</a>
   <div class="side-footer">Tee Of House<br>Parys Golf and Country Estate</div>
 </div>
 
@@ -84,7 +82,15 @@
 <div class="review-wrap">
   <div class="review-box">
     <h2>We'd Love Your Honest Feedback</h2>
-    <p class="sub">Thank you for staying with us. Please tell us how you truly felt, your feedback helps us make every stay better.</p>
+    <p class="sub">Thank you for staying with us. Please tell us how you truly felt — your feedback helps us make every stay better.</p>
+
+    <form action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="3cb03d03-42fa-4e99-b356-a7308aaece80">
+      <input type="hidden" name="subject" value="New TeeOfHouse Check-Out Review">
+      <input type="hidden" name="from_name" value="TeeOfHouse Website">
+      <input type="hidden" name="redirect" value="https://web3forms.com/success">
+
+      
 
       <label>What attracted you to Tee Off House?</label>
       <textarea name="What attracted you to Tee Off House?" placeholder="e.g. The location, the photos, the estate..." required></textarea>
@@ -95,53 +101,18 @@
       <label>How could we improve?</label>
       <textarea name="How could we improve?" placeholder="Anything we can do better?"></textarea>
 
-      <button type="submit" class="submit-btn" id="submitBtn">Send Review →</button>
+      <button type="submit" class="submit-btn">Send Review →</button>
     </form>
-
-    <div class="success" id="successMsg">
-      <h3>Thank you! </h3>
-      <p>Your review was sent to us. We really appreciate it.</p>
-    </div>
-    <p id="errorMsg" style="display:none;color:red;text-align:center;margin-top:12px;font-size:13px">Something went wrong. Please try again or email us directly at morethato23@gmail.com</p>
   </div>
 </div>
 
-<div class="footer">© Tee Of House - Parys Golf and Country Estate</div>
+<div class="footer">© Tee Of House • Parys Golf and Country Estate</div>
 
 <script>
   const menuBtn=document.getElementById('menuBtn'),closeBtn=document.getElementById('closeBtn'),sideMenu=document.getElementById('sideMenu'),overlay=document.getElementById('overlay');
   function openMenu(){sideMenu.classList.add('open');overlay.classList.add('open')}
   function closeMenu(){sideMenu.classList.remove('open');overlay.classList.remove('open')}
   menuBtn.addEventListener('click',openMenu);closeBtn.addEventListener('click',closeMenu);overlay.addEventListener('click',closeMenu);
-
-  const form = document.getElementById('reviewForm');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('submitBtn');
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
-    const data = new FormData(form);
-    const obj = Object.fromEntries(data);
-    obj.access_key = '3cb03d03-42fa-4e99-b356-a7308aaece80';
-    obj.subject = 'New TeeOfHouse Check-Out Review';
-    obj.from_name = 'TeeOfHouse Website';
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        body: JSON.stringify(obj)
-      });
-      const result = await res.json();
-      if (result.success) {
-        form.style.display = 'none';
-        document.getElementById('successMsg').style.display = 'block';
-      } else { throw new Error('failed'); }
-    } catch(err) {
-      document.getElementById('errorMsg').style.display = 'block';
-      btn.textContent = 'Send Review →';
-      btn.disabled = false;
-    }
-  });
 </script>
 </body>
 </html>
